@@ -1,0 +1,30 @@
+import gpio
+import time
+
+
+
+button = gpio.button(0)
+led_A = gpio.led(0)
+led_B = gpio.led(1)
+Green,Yellow,Red = 0,1,2
+state = Green
+Led_Patten = {Green:(True,False),Yellow:(True,False),Red:(False,True)}
+name = {Green:"GREEN",Yellow:"YELLOW",Red:"RED"}
+
+def show(s):
+    A_on,B_on = Led_Patten[s]
+    led_A.on() if A_on else led_A.off()
+    led_B.on() if B_on else led_B.off()
+    print("State = ", name[s])
+
+prev_pressed = button.is_pressed()
+show(state)
+print("Enter sw2 to change transister (ctrl + c to stop)")
+while True:
+    pressed = button.is_pressed()
+    if pressed and not prev_pressed:
+        state = (state + 1)%3
+        show(state)
+        time.sleep_ms(50)
+    prev_pressed = pressed
+    time.sleep_ms(10)
